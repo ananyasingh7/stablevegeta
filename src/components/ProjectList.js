@@ -68,56 +68,32 @@ const projects = [
   },
 ]
 
-function ProjectActions({ project, variant = 'links' }) {
+function ProjectActions({ project, lead = false }) {
   const showcaseHref = project.showcase ? (project.showcase.href ?? project.repo + project.showcase.path) : null
   const trainingHref = project.trainingReport ? project.repo + project.trainingReport : null
-
-  if (variant === 'buttons') {
-    return (
-      <div className="p-actions">
-        {showcaseHref && (
-          <a className="p-btn-primary" href={showcaseHref} target="_blank" rel="noopener noreferrer">
-            <span>{project.showcase.label}</span>
-            <FiArrowUpRight aria-hidden="true" />
-          </a>
-        )}
-        {project.repo && (
-          <a
-            className={showcaseHref ? 'p-btn-secondary' : 'p-btn-primary'}
-            href={project.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span>view repo</span>
-            <FiArrowUpRight aria-hidden="true" />
-          </a>
-        )}
-        {trainingHref && (
-          <a className="p-link" href={trainingHref} target="_blank" rel="noopener noreferrer">
-            <span>read the fine-tuning report</span>
-            <FiArrowUpRight aria-hidden="true" />
-          </a>
-        )}
-      </div>
-    )
-  }
+  const sizeClass = lead ? ' p-link-lead' : ''
 
   return (
     <div className="p-actions">
       {showcaseHref && (
-        <a className="p-link" href={showcaseHref} target="_blank" rel="noopener noreferrer">
+        <a className={`p-link${sizeClass}`} href={showcaseHref} target="_blank" rel="noopener noreferrer">
           <span>{project.showcase.label}</span>
           <FiArrowUpRight aria-hidden="true" />
         </a>
       )}
       {project.repo && (
-        <a className={showcaseHref ? 'p-link p-link-muted' : 'p-link'} href={project.repo} target="_blank" rel="noopener noreferrer">
+        <a
+          className={`p-link${sizeClass}${showcaseHref ? ' p-link-secondary' : ''}`}
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <span>view repo</span>
           <FiArrowUpRight aria-hidden="true" />
         </a>
       )}
       {trainingHref && (
-        <a className="p-link p-link-muted" href={trainingHref} target="_blank" rel="noopener noreferrer">
+        <a className={`p-link p-link-secondary${sizeClass}`} href={trainingHref} target="_blank" rel="noopener noreferrer">
           <span>fine-tuning report</span>
           <FiArrowUpRight aria-hidden="true" />
         </a>
@@ -142,7 +118,7 @@ function PreviewImage({ project, className = '', onOpen }) {
         height={project.preview.height}
       />
       <span className="p-media-zoom" aria-hidden="true">
-        <FiMaximize2 size={11} />
+        <FiMaximize2 />
         <span>expand</span>
       </span>
     </button>
@@ -170,13 +146,17 @@ export default function ProjectList() {
       <article className="editorial-lead">
         <PreviewImage project={lead} className="editorial-lead-media" onOpen={setLightboxProject} />
         <div className="editorial-lead-content">
-          <span className="p-tag">{lead.tag}</span>
-          <h2 className="editorial-lead-title">{lead.name}</h2>
+          <div className="editorial-lead-header">
+            <span className="p-tag">{lead.tag}</span>
+            <h2 className="editorial-lead-title">{lead.name}</h2>
+          </div>
           <div className="editorial-lead-copy">
             <p>{lead.summary}</p>
             {lead.training && <p>{lead.training}</p>}
           </div>
-          <ProjectActions project={lead} variant="buttons" />
+          <div className="editorial-lead-footer">
+            <ProjectActions project={lead} lead />
+          </div>
         </div>
       </article>
 
@@ -185,8 +165,10 @@ export default function ProjectList() {
           <article key={project.name} className="editorial-card">
             <PreviewImage project={project} className="editorial-card-media" onOpen={setLightboxProject} />
             <div className="editorial-card-body">
-              <span className="p-tag">{project.tag}</span>
-              <h3 className="editorial-card-title">{project.name}</h3>
+              <div className="editorial-card-header">
+                <span className="p-tag">{project.tag}</span>
+                <h3 className="editorial-card-title">{project.name}</h3>
+              </div>
               <div className="editorial-card-text">
                 <p>{project.summary}</p>
               </div>
@@ -198,15 +180,15 @@ export default function ProjectList() {
         ))}
       </div>
 
-      <div className="editorial-compact-grid">
+      <div className="editorial-ledger">
         {compact.map(project => (
-          <article key={project.name} className="editorial-compact-card">
-            <div className="editorial-compact-header">
+          <article key={project.name} className="editorial-ledger-item">
+            <div className="editorial-ledger-header">
               <h3 className="editorial-card-title">{project.name}</h3>
               <span className="p-tag">{project.tag}</span>
             </div>
             <p>{project.summary}</p>
-            <div className="editorial-compact-footer">
+            <div className="editorial-ledger-footer">
               <ProjectActions project={project} />
             </div>
           </article>
@@ -240,7 +222,7 @@ export default function ProjectList() {
                   aria-label="Close preview"
                   onClick={() => setLightboxProject(null)}
                 >
-                  <FiX size={16} />
+                  <FiX />
                 </button>
               </div>
             </div>

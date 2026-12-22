@@ -132,9 +132,9 @@ html:has(.portfolio-background) { background: #100e13; }
 .data-section-heading { margin-bottom: 12px; scroll-margin-top: 12px; font-weight: 600; }
 
 .section-content-projects {
-  width: min(100%, 960px);
-  padding: 20px 0 72px;
-  font-size: 15px;
+  width: min(100%, 1160px);
+  padding: 20px 0 80px;
+  font-size: 16px;
   line-height: 1.6;
 }
 
