@@ -12,6 +12,13 @@ const projects = [
     showcase: { label: 'read the findings', path: '/blob/main/docs/results.md' },
   },
   {
+    name: 'whoop 5.0 hardware explorer',
+    summary: 'i studied my own whoop strap to see how it senses a heartbeat or a double tap. explore the 3d assembly and follow simulated signals from the sensors to the processor.',
+    repo: 'https://github.com/ananyasingh7/whoop-re',
+    preview: { src: '/projects/whoop.png', width: 2424, height: 1327, alt: 'whoop 5.0 schematic showing the double-tap signal and two acceleration peaks' },
+    showcase: { label: 'open the explorer', href: '/projects/whoop/index.html' },
+  },
+  {
     name: 'swarms',
     summary: 'a 24/7 swarm of coding agents across claude, codex, grok, opencode, and more. a chief of staff assigns each task to the cheapest capable model and moves work to another harness when quota runs out.',
     repo: 'https://github.com/ananyasingh7/swarms',
@@ -134,7 +141,7 @@ export default function ProjectList() {
                 <div className="project-links">
                   <a href={repo} target="_blank" rel="noopener noreferrer">view repo</a>
                   {showcase && (
-                    <a href={repo + showcase.path} target="_blank" rel="noopener noreferrer">{showcase.label}</a>
+                    <a href={showcase.href ?? (repo + showcase.path)} target="_blank" rel="noopener noreferrer">{showcase.label}</a>
                   )}
                   {trainingReport && (
                     <a href={repo + trainingReport} target="_blank" rel="noopener noreferrer">read the fine-tuning report</a>
