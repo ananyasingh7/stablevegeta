@@ -78,9 +78,10 @@ export default function Home() {
 
   useEffect(() => {
     function openLinkedSection() {
-      if (window.location.hash === '#data') {
-        setActiveIndex(sections.findIndex(({ id }) => id === 'data'))
-      }
+      const hashId = window.location.hash.replace(/^#/, '')
+      if (!hashId) return
+      const index = sections.findIndex(({ id }) => id === hashId)
+      if (index !== -1) setActiveIndex(index)
     }
 
     openLinkedSection()
