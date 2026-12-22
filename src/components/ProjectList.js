@@ -13,6 +13,7 @@ const projects = [
   },
   {
     name: 'whoop 5.0 hardware explorer',
+    repo: 'https://github.com/ananyasingh7/whoop-re',
     summary: 'i studied my own whoop strap to see how it senses a heartbeat or a double tap. explore the 3d assembly and follow simulated signals from the sensors to the processor.',
     preview: { src: '/projects/whoop.png', width: 2424, height: 1327, alt: 'whoop 5.0 schematic showing the double-tap signal and two acceleration peaks' },
     showcase: { label: 'open the explorer', href: '/projects/whoop/index.html' },
