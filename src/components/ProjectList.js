@@ -67,11 +67,16 @@ export default function ProjectList() {
 
   useLayoutEffect(() => {
     const windowElement = viewport.current
+    const pager = windowElement.parentElement
+    const peek = pager.querySelector('.project-peek')
+    const controls = pager.querySelector('.project-pagination')
     const listElement = list.current
     const items = Array.from(listElement.children)
 
     function paginate() {
-      const availableHeight = windowElement.clientHeight
+      // Measure the full capacity even when the current page only fills part of it.
+      const availableHeight = pager.clientHeight - peek.offsetHeight - controls.offsetHeight
+        - 2 * parseFloat(getComputedStyle(pager).rowGap)
       const gap = parseFloat(getComputedStyle(listElement).rowGap)
       const groups = []
 
@@ -94,7 +99,9 @@ export default function ProjectList() {
     }
 
     const observer = new ResizeObserver(paginate)
-    observer.observe(windowElement)
+    observer.observe(pager)
+    observer.observe(peek)
+    observer.observe(controls)
     items.forEach(item => observer.observe(item))
     paginate()
     return () => observer.disconnect()

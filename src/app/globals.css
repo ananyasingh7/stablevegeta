@@ -140,7 +140,9 @@ html:has(.portfolio-background) { background: #100e13; }
 .section-content-projects { min-height: 0; padding: 0; }
 .project-pager {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) 48px auto;
+  grid-template-rows: minmax(0, max-content) 48px auto;
+  align-content: start;
+  row-gap: 8px;
   height: 100%;
 }
 .project-window { overflow: clip; }
@@ -269,7 +271,7 @@ html:has(.portfolio-background) { background: #100e13; }
     font-size: 14px;
     line-height: 1.55;
   }
-  .project-pager { grid-template-rows: minmax(0, 1fr) 32px auto; }
+  .project-pager { grid-template-rows: minmax(0, max-content) 32px auto; }
   .project-preview-link { --preview-height: min(19dvh, 146px); }
   .project-links { margin-top: 0; font-size: 13px; gap: 0 16px; }
   .project-links a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -284,7 +286,7 @@ html:has(.portfolio-background) { background: #100e13; }
 @media (max-width: 380px) and (max-height: 600px) {
   .section-content-projects { font-size: 13px; }
   .project-preview-link { --preview-height: 64px; }
-  .project-pager { grid-template-rows: minmax(0, 1fr) 24px auto; }
+  .project-pager { grid-template-rows: minmax(0, max-content) 24px auto; }
 }
 
 @media (hover: hover) and (pointer: fine) {
