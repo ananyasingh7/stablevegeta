@@ -14,7 +14,6 @@ const projects = [
   {
     name: 'whoop 5.0 hardware explorer',
     summary: 'i studied my own whoop strap to see how it senses a heartbeat or a double tap. explore the 3d assembly and follow simulated signals from the sensors to the processor.',
-    repo: 'https://github.com/ananyasingh7/whoop-re',
     preview: { src: '/projects/whoop.png', width: 2424, height: 1327, alt: 'whoop 5.0 schematic showing the double-tap signal and two acceleration peaks' },
     showcase: { label: 'open the explorer', href: '/projects/whoop/index.html' },
   },
@@ -122,7 +121,7 @@ export default function ProjectList() {
             const offPage = index < start || index >= end
 
             return (
-              <li className="featured-project" key={repo} inert={offPage} aria-hidden={offPage || undefined}>
+              <li className="featured-project" key={name} inert={offPage} aria-hidden={offPage || undefined}>
                 <h2>{name}</h2>
                 <p>{summary}</p>
                 {training && <p>{training}</p>}
@@ -139,7 +138,7 @@ export default function ProjectList() {
                   </a>
                 )}
                 <div className="project-links">
-                  <a href={repo} target="_blank" rel="noopener noreferrer">view repo</a>
+                  {repo && <a href={repo} target="_blank" rel="noopener noreferrer">view repo</a>}
                   {showcase && (
                     <a href={showcase.href ?? (repo + showcase.path)} target="_blank" rel="noopener noreferrer">{showcase.label}</a>
                   )}
