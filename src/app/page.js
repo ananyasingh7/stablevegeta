@@ -21,10 +21,11 @@ const sections = [
 ]
 
 const introduction = [
-  'i keep a workshop for models and markets.',
-  'a workbench for ideas i am still working out.',
-  'the work is in projects. the reasoning is in my thoughts.',
-  'data is the part that is still moving.',
+  'this is where i keep what i build on my own time.',
+  'mostly models, markets, and things i want to take apart.',
+  'when an idea sticks, it ends up in projects.',
+  "when i'm still working it out, it goes in thoughts.",
+  'data is what i keep an eye on.',
 ]
 
 function Introduction() {
